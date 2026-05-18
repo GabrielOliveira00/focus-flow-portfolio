@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(74, 213, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 85% 10%, rgba(147, 140, 255, 0.1), transparent 16%),
+    linear-gradient(180deg, #030812 0%, #09121f 48%, #050912 100%);
+  color: #e9f2ff;
+}
+
+::selection {
+  background: rgba(74, 213, 255, 0.24);
+  color: #f8fbff;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1680px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .hud-panel {
+    @apply relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.045] shadow-hud backdrop-blur-xl;
+  }
+
+  .hud-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.06), transparent 30%, rgba(147, 140, 255, 0.05));
+    pointer-events: none;
+  }
+
+  .hud-grid {
+    @apply pointer-events-none fixed inset-0 overflow-hidden;
+  }
+
+  .hud-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 84px 84px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 92%);
+    opacity: 0.3;
+  }
+
+  .hud-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 12%, rgba(110, 231, 255, 0.16), transparent 20%),
+      radial-gradient(circle at 80% 22%, rgba(147, 140, 255, 0.12), transparent 18%),
+      radial-gradient(circle at 55% 76%, rgba(255, 154, 108, 0.08), transparent 20%);
+    animation: drift 18s ease-in-out infinite;
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanline::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 32px;
+    background: linear-gradient(180deg, rgba(110, 231, 255, 0), rgba(110, 231, 255, 0.16), rgba(110, 231, 255, 0));
+    filter: blur(6px);
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/[0.62];
+  }
+
+  .section-title {
+    @apply font-[family-name:var(--font-display)] tracking-hud text-white;
+  }
+
+  .metric-rail {
+    background: linear-gradient(90deg, rgba(74, 213, 255, 0.24), rgba(147, 140, 255, 0.5), rgba(150, 255, 202, 0.32));
+    background-size: 200% 100%;
+    animation: shimmerLine 3.2s linear infinite;
+  }
+}
